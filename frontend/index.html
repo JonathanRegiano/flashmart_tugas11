@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FlashMart — E-Commerce Flash Sale</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#">FLASHMART</a><input id="search" placeholder="Cari produk, brand, atau kategori..."><div class="top-actions"><span>Promo harian</span><button class="outline" id="cartBtn">Keranjang <b id="cartCount">0</b></button><button class="primary" id="loginOpen">Login</button></div></header>
+<div class="layout">
+<aside class="sidebar"><small>MENU UTAMA</small><a class="active" href="#">Dashboard</a><a href="#products">Produk</a><a href="#flash">Flash Sale</a><a href="#orders">Pesanan</a><small>AKUN</small><a href="#" id="logout">Keluar</a></aside>
+<main>
+<section class="welcome"><div><p class="eyebrow">DASHBOARD</p><h1>Selamat datang di FlashMart!</h1><p class="muted">Belanja cerdas, harga bersahabat. Temukan promo terbaik hari ini.</p></div><span class="user-chip" id="userLabel">Pengunjung</span></section>
+<section class="stats"><article><small>Total Produk</small><strong id="totalProducts">—</strong><small class="green">Produk tersedia</small></article><article><small>Pesanan Aktif</small><strong id="activeOrders">0</strong><small class="muted">Pesanan tercatat</small></article><article><small>Flash Sale</small><strong class="orange">Aktif</strong><small class="muted">Promo terbatas</small></article><article><small>Pendapatan</small><strong id="revenue">Rp 0</strong><small class="green">Data pesanan dibayar</small></article></section>
+<section class="banner" id="flash"><div><p>FLASH SALE HARI INI</p><h2>Diskon hingga 70%</h2><span>Harga spesial selama persediaan masih ada.</span></div><div class="timer">02 : 14 : 32</div></section>
+<section id="products"><div class="section-title"><div><p class="eyebrow">PILIHAN TERBAIK</p><h2>Produk Flash Sale</h2></div><span class="muted">Harga dapat berubah sesuai promo</span></div><div class="product-grid" id="productGrid"></div></section>
+<section id="orders" class="orders"><h2>Pesanan Saya</h2><p class="muted" id="orderMessage">Login untuk melihat riwayat pesanan.</p><div id="orderList"></div></section>
+</main></div>
+<div class="modal hidden" id="authModal"><div class="modal-card"><button class="close" id="closeModal">×</button><div class="tabs"><button id="tabLogin" class="selected">Login</button><button id="tabRegister">Register</button></div><h2 id="authTitle">Masuk ke akun</h2><form id="authForm"><label id="nameWrap" class="hidden">Nama lengkap<input id="name" autocomplete="name"></label><label>Email<input id="email" type="email" required autocomplete="email"></label><label>Password<input id="password" type="password" required minlength="8" autocomplete="current-password"></label><button class="primary full" id="authSubmit">LOGIN</button></form><p class="muted" id="authFeedback"></p></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
