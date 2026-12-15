@@ -3,11 +3,14 @@ from flask_cors import CORS
 from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3, os
 from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()  # baca konfigurasi dari file .env (Twelve-Factor: Config)
 
 ROOT = Path(__file__).resolve().parent.parent
-DB_PATH = Path(__file__).resolve().parent / "flashmart.db"
+DB_PATH = Path(os.environ.get("DB_PATH", Path(__file__).resolve().parent / "flashmart.db"))
 app = Flask(__name__, static_folder=str(ROOT / "frontend"), static_url_path="")
-CORS(app)
+CORS(app, origins=os.environ.get("CORS_ORIGINS", "*").split(","))
 
 def db():
     conn = sqlite3.connect(DB_PATH)
@@ -123,4 +126,6 @@ def user_orders(user_id):
 
 if __name__ == "__main__":
     init_db()
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT",5000)), debug=False)
+    app.run(host=os.environ.get("HOST", "0.0.0.0"),
+            port=int(os.environ.get("PORT", 5000)),
+            debug=os.environ.get("FLASK_DEBUG", "0") == "1")
