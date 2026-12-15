@@ -62,3 +62,13 @@ flowchart LR
  ASG -.-> API2
 ```
 Arsitektur nomor 5 merupakan rancangan konseptual untuk menjawab masalah availability, latency, dan lonjakan beban. Untuk praktikum tugas ini tidak perlu membuat seluruh layanan tambahan tersebut.
+
+
+## Dependencies
+python -m venv .venv
+.\.venv\Scripts\activate        (Linux/macOS: source .venv/bin/activate)
+pip install -r backend/requirements.txt
+
+## Konfigurasi
+Salin backend/.env.example menjadi backend/.env lalu sesuaikan nilainya.
+File .env tidak ikut di-commit.
